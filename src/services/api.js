@@ -76,212 +76,169 @@ export const register = async (userData) => {
   return response.data;
 };
 
+
+// ==========================
+// REGISTER API
+// ==========================
+
+
 export const logout = async () => {
   await AsyncStorage.removeItem('authToken');
   await AsyncStorage.removeItem('user');
 };
 
 // Biodiversity APIs
-// export const createBiodiversityEntry = async (entryData) => {
-//   const formData = new FormData();
-
-//   // Append text fields
-//   Object.keys(entryData).forEach((key) => {
-//     if (key !== 'photos' && key !== 'audioUri') {
-//       formData.append(key, entryData[key]);
-//     }
-//   });
-
-//   // Append photos
-//   if (entryData.photos) {
-//     entryData.photos.forEach((uri, index) => {
-//       const photo = {
-//         uri,
-//         type: 'image/jpeg',
-//         name: `photo_${index}.jpg`,
-//       };
-
-//       formData.append('photos', photo);
-//     });
-//   }
-
-//   // Append audio
-//   if (entryData.audioUri) {
-//     const audio = {
-//       type: 'audio/m4a',
-//       name: 'audio_note.m4a',
-//     };
-
-//     formData.append('audio', audio);
-//   }
-
-//    console.log("RAJ TEST");
-//   console.log(JSON.stringify(formData));
-
-//   const response = await api.post('/biodiversity', formData, {
-//     headers: {
-//       'Content-Type': 'multipart/form-data',
-//     },
-//   });
-
-  
-//     console.log("URL ");
-//     console.log(JSON.stringify(response));
-//   return response.data;
-// };
-
-
 
 export const createBiodiversityEntry = async (entryData) => {
-
   try {
-
     const formData = new FormData();
 
-    // TEXT FIELDS
-    Object.keys(entryData).forEach((key) => {
-
-      if (
-        key !== 'photos' &&
-        key !== 'audioUri' &&
-        key !== 'location'
-      ) {
-
-        // CATEGORY FIX
-        if (key === 'category') {
-
-          const category =
-            entryData[key]
-              .charAt(0)
-              .toUpperCase() +
-            entryData[key].slice(1);
-
-          formData.append(
-            'category',
-            category
-          );
-
-        } else {
-
-          formData.append(
-            key,
-            String(entryData[key] || '')
-          );
-        }
-      }
-    });
-
-    // REQUIRED FIELD
+    // ======================
+    // REQUIRED FIELDS
+    // ======================
     formData.append(
-      'gramPanchayat',
-      'Hatia Ranchi'
+      "commonName",
+      entryData.commonName || "Neem"
     );
 
-    // LOCATION FIX
-    if (entryData.location) {
+    // MUST MATCH ENUM
+    formData.append(
+      "category",
+      entryData.category || "Flora"
+    );
 
-      formData.append(
-        'location',
-        JSON.stringify({
-          type: 'Point',
-          coordinates: [
-            Number(entryData.location.longitude),
-            Number(entryData.location.latitude),
-          ],
-        })
-      );
+    formData.append(
+      "gramPanchayat",
+      entryData.gramPanchayat || "Test GP"
+    );
 
-      formData.append(
-        'locationAccuracy',
-        String(
-          entryData.location.accuracy || 0
-        )
-      );
-    }
+    // ======================
+    // OPTIONAL FIELDS
+    // ======================
+    formData.append(
+      "scientificName",
+      entryData.scientificName || "Azadirachta indica"
+    );
 
+    formData.append(
+      "localName",
+      entryData.localName || "Neem Tree"
+    );
+
+    formData.append(
+      "habitat",
+      entryData.habitat || "Forest"
+    );
+
+    formData.append(
+      "description",
+      entryData.description || "Test Description"
+    );
+
+    // ======================
+    // LOCATION
+    // BACKEND COMPATIBLE
+    // ======================
+
+    const latitude =
+      entryData?.location?.coordinates?.[0] || 25.6;
+
+    const longitude =
+      entryData?.location?.coordinates?.[1] || 85.1;
+
+    formData.append("location[type]", "Point");
+
+    formData.append(
+      "location[coordinates][]",
+      String(latitude)
+    );
+
+    formData.append(
+      "location[coordinates][]",
+      String(longitude)
+    );
+
+    formData.append(
+      "locationAccuracy",
+      String(entryData.locationAccuracy || 10)
+    );
+
+    // ======================
     // PHOTOS
-    if (
-      entryData.photos &&
-      entryData.photos.length > 0
-    ) {
-
+    // ======================
+    if (entryData.photos?.length > 0) {
       entryData.photos.forEach((uri, index) => {
-
-        formData.append('photos', {
-
-          uri:
-            Platform.OS === 'ios'
-              ? uri.replace('file://', '')
-              : uri,
-
-          type: 'image/jpeg',
-
+        formData.append("photos", {
+          uri,
+          type: "image/jpeg",
           name: `photo_${index}.jpg`,
         });
       });
     }
 
+    // ======================
     // AUDIO
+    // ======================
     if (entryData.audioUri) {
-
-      formData.append('audio', {
-
-        uri:
-          Platform.OS === 'ios'
-            ? entryData.audioUri.replace(
-                'file://',
-                ''
-              )
-            : entryData.audioUri,
-
-        type: 'audio/m4a',
-
-        name: 'audio_note.m4a',
+      formData.append("audio", {
+        uri: entryData.audioUri,
+        type: "audio/m4a",
+        name: "audio.m4a",
       });
     }
 
-    console.log('FORM DATA =>');
-    console.log(formData);
+    console.log("🚀 SENDING DATA");
 
     const response = await api.post(
-      '/biodiversity',
+      "/biodiversity",
       formData,
       {
         headers: {
-          'Content-Type':
-            'multipart/form-data',
+          "Content-Type": "multipart/form-data",
         },
-
-        timeout: 60000,
       }
     );
 
-    console.log('API RESPONSE =>');
-    console.log(response.data);
+    console.log("✅ SUCCESS =>", response.data);
 
     return response.data;
 
   } catch (error) {
-
     console.log(
-      'UPLOAD ERROR =>',
-      error.response?.data ||
-      error.message
+      "❌ ERROR =>",
+      error.response?.data || error.message
     );
 
     throw error;
   }
 };
 
+
 export const getBiodiversityEntries = async (filters) => {
   try {
-    const response = await api.get('/biodiversity', {
-      params: filters,
-    });
 
-    return response.data;
+    const response = await api.get(
+      '/biodiversity',
+      {
+        params: filters,
+      }
+    );
+
+    console.log(
+      "BIODIVERSITY API RESPONSE =>",
+      response.data
+    );
+
+    // RETURN ARRAY ONLY
+    return response.data.data || [];
+
   } catch (error) {
-    // Return mock data if API fails
+
+    console.log(
+      "BIODIVERSITY API ERROR =>",
+      error.response?.data || error.message
+    );
+
     return [];
   }
 };
@@ -301,16 +258,86 @@ export const deleteBiodiversityEntry = async (id) => {
   return response.data;
 };
 
-// Stats API
+
 export const getStats = async (userId) => {
   try {
-    const response = await api.get('/stats', {
-      params: { userId },
-    });
 
-    return response.data;
+    console.log("📡 FETCHING STATS");
+
+    // OVERVIEW API
+    const statsResponse = await api.get(
+      '/stats/overview'
+    );
+
+    // BIODIVERSITY LIST API
+    const biodiversityResponse = await api.get(
+      '/biodiversity'
+    );
+
+    const statsData =
+      statsResponse.data.data;
+
+    const biodiversityEntries =
+      biodiversityResponse.data.data || [];
+
+    console.log(
+      "BIODIVERSITY ENTRIES =>",
+      biodiversityEntries
+    );
+
+    // =========================
+    // TOTAL ENTRIES
+    // =========================
+
+    const totalEntries =
+      statsData.totalBiodiversity || 0;
+
+    // =========================
+    // MY ENTRIES
+    // =========================
+
+    const myEntries =
+      biodiversityEntries.filter(
+        item =>
+          item.observedBy?._id === userId
+      ).length;
+
+    // =========================
+    // APPROVED
+    // =========================
+
+    const approved =
+      biodiversityEntries.filter(
+        item =>
+          item.validationStatus ===
+          'Approved'
+      ).length;
+
+    // =========================
+    // PENDING
+    // =========================
+
+    const pending =
+      biodiversityEntries.filter(
+        item =>
+          item.validationStatus ===
+          'Pending'
+      ).length;
+
+    return {
+      totalEntries,
+      myEntries,
+      approved,
+      pending,
+    };
+
   } catch (error) {
-    // Return mock data if API fails
+
+    console.log(
+      "❌ STATS API ERROR =>",
+      error.response?.data || error.message
+    );
+
     return {
       totalEntries: 0,
       myEntries: 0,

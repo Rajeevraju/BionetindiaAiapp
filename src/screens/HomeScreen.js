@@ -25,19 +25,37 @@ export default function HomeScreen() {
     pending: 0,
   });
   const [refreshing, setRefreshing] = useState(false);
+//nst data = await getStats(user?.id);
 
   useEffect(() => {
     loadStats();
   }, []);
 
-  const loadStats = async () => {
-    try {
-      const data = await getStats(user?.id);
-      setStats(data);
-    } catch (error) {
-      console.error('Error loading stats:', error);
-    }
-  };
+  
+ const loadStats = async () => {
+  try {
+
+    console.log("USER =>", user);
+
+    const data = await getStats(user?.id);
+
+    console.log("STATS DATA =>", data);
+
+    setStats({
+      totalEntries: data.totalEntries || 0,
+      myEntries: data.myEntries || 0,
+      approved: data.approved || 0,
+      pending: data.pending || 0,
+    });
+
+  } catch (error) {
+
+    console.log(
+      "LOAD STATS ERROR =>",
+      error.response?.data || error.message
+    );
+  }
+};
 
   const onRefresh = async () => {
     setRefreshing(true);

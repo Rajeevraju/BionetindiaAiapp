@@ -15,6 +15,8 @@ import BiodiversityFormScreen from './src/screens/BiodiversityFormScreen';
 import MapScreen from './src/screens/MapScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import RegisterScreen from './src/screens/RegisterScreen';
+
 import TraditionalKnowledgeScreen from './src/screens/TraditionalKnowledgeScreen';
 import AgroBiodiversityScreen from './src/screens/AgroBiodiversityScreen';
 
@@ -97,6 +99,11 @@ export default function App() {
               <Stack.Screen 
                 name="Login" 
                 component={LoginScreen}
+                options={{ headerShown: false }}
+              />
+                <Stack.Screen 
+                name="RegisterScreen" 
+                component={RegisterScreen}
                 options={{ headerShown: false }}
               />
               <Stack.Screen 

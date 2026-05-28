@@ -119,15 +119,17 @@ export default function LoginScreen() {
             <Text style={styles.guestButtonText}>Continue as Guest</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.forgotPassword}>
+          {/* <TouchableOpacity style={styles.forgotPassword}>
             <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
         {/* Register Link */}
         <View style={styles.registerContainer}>
           <Text style={styles.registerText}>Don't have an account? </Text>
-          <TouchableOpacity>
+          <TouchableOpacity 
+           onPress={() => navigation.navigate('RegisterScreen')}
+          >
             <Text style={styles.registerLink}>Register</Text>
           </TouchableOpacity>
         </View>

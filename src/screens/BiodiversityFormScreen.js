@@ -144,43 +144,113 @@ export default function BiodiversityFormScreen() {
     }
   };
 
-  const handleSubmit = async () => {
-    if (!formData.commonName) {
-      Alert.alert('Error', 'Common name is required');
-      return;
-    }
+  // const handleSubmit = async () => {
+  //   if (!formData.commonName) {
+  //     Alert.alert('Error', 'Common name is required');
+  //     return;
+  //   }
 
-    if (!location) {
-      Alert.alert('Error', 'Please capture GPS location');
-      return;
-    }
+  //   if (!location) {
+  //     Alert.alert('Error', 'Please capture GPS location');
+  //     return;
+  //   }
 
-    setLoading(true);
+  //   setLoading(true);
 
-    const entry = {
-      ...formData,
-      photos,
-      location,
-      audioUri,
-      timestamp: new Date().toISOString(),
-    };
+  //   const entry = {
+  //     ...formData,
+  //     photos,
+  //     location,
+  //     audioUri,
+  //     timestamp: new Date().toISOString(),
+  //   };
 
-    try {
-      if (isOnline) {
-        await createBiodiversityEntry(entry);
-        Alert.alert('Success', 'Entry submitted successfully');
-      } else {
-        await saveOfflineEntry(entry);
-        Alert.alert('Saved Offline', 'Entry will be synced when online');
-      }
+  //   try {
+  //     if (isOnline) {
+  //       await createBiodiversityEntry(entry);
+  //       Alert.alert('Success', 'Entry submitted successfully');
+  //     } else {
+  //       await saveOfflineEntry(entry);
+  //       Alert.alert('Saved Offline', 'Entry will be synced when online');
+  //     }
 
-      navigation.goBack();
-    } catch (error) {
-      Alert.alert('Error', 'Failed to submit entry');
-    } finally {
-      setLoading(false);
-    }
+  //     navigation.goBack();
+  //   } catch (error) {
+  //     Alert.alert('Error', 'Failed to submit entry');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+const handleSubmit = async () => {
+  if (!formData.commonName) {
+    Alert.alert('Error', 'Common name is required');
+    return;
+  }
+
+  if (!location) {
+    Alert.alert('Error', 'Please capture GPS location');
+    return;
+  }
+
+  setLoading(true);
+
+  // =========================
+  // ✅ FIXED PAYLOAD ONLY
+  // =========================
+  const entry = {
+    commonName: formData.commonName,
+    scientificName: formData.scientificName,
+    localName: formData.localName,
+
+    // FIX CATEGORY (MUST MATCH ENUM: Flora/Fauna)
+    category:
+      formData.category?.charAt(0).toUpperCase() +
+      formData.category?.slice(1),
+
+    habitat: formData.habitat,
+    description: formData.description,
+    uses: formData.uses,
+
+    // ✅ REQUIRED BY BACKEND (MISSING BEFORE)
+    gramPanchayat: 'Hatia Ranchi',
+
+    // ❌ IMPORTANT FIX: backend expects GeoJSON format
+    location: {
+      type: 'Point',
+      coordinates: [
+        location.longitude, // MUST be first
+        location.latitude,  // MUST be second
+      ],
+    },
+
+    locationAccuracy: location.accuracy || 0,
+
+    photos,
+    audioUri,
+
+    timestamp: new Date().toISOString(),
   };
+
+  console.log('FINAL PAYLOAD =>', JSON.stringify(entry, null, 2));
+
+  try {
+    if (isOnline) {
+      await createBiodiversityEntry(entry);
+      Alert.alert('Success', 'Entry submitted successfully');
+    } else {
+      await saveOfflineEntry(entry);
+      Alert.alert('Saved Offline', 'Entry will be synced when online');
+    }
+
+    navigation.goBack();
+  } catch (error) {
+    console.log('SUBMIT ERROR =>', error.response?.data || error.message);
+    Alert.alert('Error', 'Failed to submit entry');
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <ScrollView style={styles.container}>

@@ -17,6 +17,9 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "org.saracentre.bionetindia",
+      "config": {
+        "googleMapsApiKey": "AIzaSyDnQq4uN9mb4KBgE_QjSk8PkiZCqJ3wj7U"
+      },
       "infoPlist": {
         "NSCameraUsageDescription": "Bio-net India needs camera access to photograph biodiversity specimens for documentation.",
         "NSLocationWhenInUseUsageDescription": "Bio-net India needs location access to record GPS coordinates of species sightings.",
@@ -24,18 +27,29 @@
       }
     },
     "android": {
+      "package": "org.saracentre.bionetindia",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#10b981"
       },
-      "package": "org.saracentre.bionetindia",
       "permissions": [
         "CAMERA",
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
         "RECORD_AUDIO",
         "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
-      ]
+        "WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDnQq4uN9mb4KBgE_QjSk8PkiZCqJ3wj7U"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -60,6 +74,11 @@
         }
       ],
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8cd70e55-1146-49fa-9435-6d4efbebc50a"
+      }
+    }
   }
 }
