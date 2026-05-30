@@ -29,7 +29,6 @@
     "android": {
       "package": "org.saracentre.bionetindia",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#10b981"
       },
       "permissions": [
