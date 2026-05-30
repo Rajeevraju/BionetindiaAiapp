@@ -16,6 +16,9 @@ import MapScreen from './src/screens/MapScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
+import HelpSupportScreen from './src/screens/HelpSupportScreen';
+import PrivacyScreen from './src/screens/PrivacyScreen';
+import AboutScreen from './src/screens/AboutScreen';
 
 import TraditionalKnowledgeScreen from './src/screens/TraditionalKnowledgeScreen';
 import AgroBiodiversityScreen from './src/screens/AgroBiodiversityScreen';
@@ -131,6 +134,39 @@ export default function App() {
                 name="AgroBiodiversity" 
                 component={AgroBiodiversityScreen}
                 options={{ title: 'Agro-Biodiversity' }}
+              />
+              <Stack.Screen
+                name="HelpSupport"
+                component={HelpSupportScreen}
+                options={{
+                  title: 'Help & Support',
+                  headerStyle: {
+                    backgroundColor: '#10b981',
+                  },
+                  headerTintColor: '#fff',
+                }}
+              />
+              <Stack.Screen
+                name="Privacy"
+                component={PrivacyScreen}
+                options={{
+                  title: 'Privacy',
+                  headerStyle: {
+                    backgroundColor: '#10b981',
+                  },
+                  headerTintColor: '#fff',
+                }}
+              />
+              <Stack.Screen
+                name="About"
+                component={AboutScreen}
+                options={{
+                  title: 'About',
+                  headerStyle: {
+                    backgroundColor: '#10b981',
+                  },
+                  headerTintColor: '#fff',
+                }}
               />
             </Stack.Navigator>
           </NavigationContainer>

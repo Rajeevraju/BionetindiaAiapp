@@ -116,19 +116,28 @@ export default function ProfileScreen() {
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.menuItem}>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => navigation.navigate('Privacy')}
+        >
           <Ionicons name="lock-closed-outline" size={24} color="#6b7280" />
           <Text style={styles.menuText}>Privacy</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.menuItem}>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => navigation.navigate('HelpSupport')}
+        >
           <Ionicons name="help-circle-outline" size={24} color="#6b7280" />
           <Text style={styles.menuText}>Help & Support</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.menuItem}>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => navigation.navigate('About')}
+        >
           <Ionicons name="information-circle-outline" size={24} color="#6b7280" />
           <Text style={styles.menuText}>About</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
