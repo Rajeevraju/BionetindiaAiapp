@@ -118,6 +118,15 @@ export default function ProfileScreen() {
 
         <TouchableOpacity
           style={styles.menuItem}
+          onPress={() => navigation.navigate('Donation')}
+        >
+          <Ionicons name="heart-outline" size={24} color="#6b7280" />
+          <Text style={styles.menuText}>Donate / Support Us</Text>
+          <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.menuItem}
           onPress={() => navigation.navigate('Privacy')}
         >
           <Ionicons name="lock-closed-outline" size={24} color="#6b7280" />

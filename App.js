@@ -19,6 +19,7 @@ import RegisterScreen from './src/screens/RegisterScreen';
 import HelpSupportScreen from './src/screens/HelpSupportScreen';
 import PrivacyScreen from './src/screens/PrivacyScreen';
 import AboutScreen from './src/screens/AboutScreen';
+import DonationScreen from './src/screens/DonationScreen';
 
 import TraditionalKnowledgeScreen from './src/screens/TraditionalKnowledgeScreen';
 import AgroBiodiversityScreen from './src/screens/AgroBiodiversityScreen';
@@ -162,6 +163,17 @@ export default function App() {
                 component={AboutScreen}
                 options={{
                   title: 'About',
+                  headerStyle: {
+                    backgroundColor: '#10b981',
+                  },
+                  headerTintColor: '#fff',
+                }}
+              />
+              <Stack.Screen
+                name="Donation"
+                component={DonationScreen}
+                options={{
+                  title: 'Donate',
                   headerStyle: {
                     backgroundColor: '#10b981',
                   },
